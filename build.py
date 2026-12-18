@@ -137,7 +137,7 @@ def home():
                 "Rolling Bears Studio is a tiny independent game studio. Our first game, Trickle Down, is out now on iPhone; "
                 "Ferry Tale, Floor is Lava, Behind the Curtain and The Traveler are on the way.", "", extra=ld(org))
     html += f"""<main>
-<section class="hero"><img src="/img/bears.webp" alt="A black bear and a white bear tangled into a ball" width="300" height="300">
+<section class="hero"><img src="/img/bears.webp" alt="A black bear and a white bear curled into a yin-yang ball" width="300" height="300">
 <div><h1>Small games<br>with big hearts.</h1>
 <p>We're {STUDIO}, a tiny independent studio. We make cozy puzzle games you can play in a coffee break, and a couple of bigger adventures for when the coffee runs out.</p>
 <a class="btn" href="#games">See our games</a></div></section>
