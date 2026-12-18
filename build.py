@@ -3,6 +3,7 @@ Edit the GAMES / NEWS lists below, then run:  python build.py   and commit the r
 Trickle Down's own pages live in the trickle-down-web repo and appear at /trickle-down-web/ on this domain.
 Layout follows habby.com: character line-up hero, then one full-width coloured band per game.
 """
+import hashlib
 import json
 from datetime import date
 from pathlib import Path
@@ -12,6 +13,11 @@ URL = "https://rollingbearsstudio.com/"
 STUDIO = "Rolling Bears Studio"
 EMAIL = "hello@rollingbearsstudio.com"  # Cloudflare Email Routing forwards it to the studio inbox
 TODAY = date.today().isoformat()
+def ver(name):
+    """Short content hash, so browsers and Cloudflare fetch a changed file at once."""
+    return hashlib.md5((HERE / name).read_bytes()).hexdigest()[:8]
+
+
 APP_STORE_TD = "https://apps.apple.com/app/id6846703870"
 
 
@@ -90,7 +96,7 @@ def head(title, desc, path, image="img/bears.webp", extra=""):
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v={ver('style.css')}">
 {extra}
 </head>
 <body>
@@ -107,7 +113,7 @@ def foot():
 <p class="links"><a href="/#games">Games</a><a href="/about/">About</a><a href="/press/">Press kit</a><a href="/trickle-down-web/support.html">Trickle Down support</a><a href="/trickle-down-web/privacy.html">Privacy</a></p>
 <p class="small">© {date.today().year} {STUDIO} · small games with big hearts</p>
 </footer>
-<script src="/site.js" defer></script>
+<script src="/site.js?v={ver('site.js')}" defer></script>
 </body>
 </html>
 """
@@ -159,8 +165,8 @@ def write(path, html):
 
 
 def lineup():
-    return ('<div class="bearball"><img class="spin" src="/img/bears.webp" alt="The Rolling Bears: a black bear and a white bear '
-            'curled into a yin-yang ball" width="560" height="560"><div class="shadow"></div></div>')
+    return ('<div class="bearball"><div class="roller"><img class="spin" src="/img/bears.webp" alt="The Rolling Bears: a black bear and a white bear '
+            'curled into a yin-yang ball" width="560" height="560"></div><div class="shadow"></div></div>')
 
 
 def home():

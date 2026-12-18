@@ -29,6 +29,25 @@
     });
   });
 
+  // the bears roll back and forth across the hero; the turn matches the distance, like a real ball
+  var roller = document.querySelector(".bearball .roller"), shadow = document.querySelector(".bearball .shadow");
+  if (roller) {
+    var t0 = performance.now(), speed = 1;
+    roller.addEventListener("mouseenter", function () { speed = 2.2; });
+    roller.addEventListener("mouseleave", function () { speed = 1; });
+    var phase = 0, last = t0;
+    (function rollTick(now) {
+      phase += (now - last) / 1000 * speed * 0.55; last = now;
+      var r = roller.offsetWidth / 2 || 160;
+      var span = Math.max(0, Math.min(window.innerWidth / 2 - r - 16, 460));
+      var x = Math.sin(phase) * span;
+      var hop = Math.abs(Math.sin(phase * 4)) * 6;
+      roller.style.transform = "translate(" + x.toFixed(1) + "px," + (-hop).toFixed(1) + "px) rotate(" + (x / r * 57.3).toFixed(1) + "deg)";
+      if (shadow) shadow.style.transform = "translateX(" + x.toFixed(1) + "px) scaleX(" + (1 - hop / 40).toFixed(3) + ")";
+      requestAnimationFrame(rollTick);
+    })(t0);
+  }
+
   if (reduce) return;
   // the line-up leans toward the mouse (bears move most)
   var lineup = document.querySelector(".lineup");
