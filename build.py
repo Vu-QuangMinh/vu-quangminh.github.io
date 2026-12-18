@@ -1,5 +1,5 @@
 """Rolling Bears Studio website (rollingbearsstudio.com, served by GitHub Pages from this repo).
-Edit the GAMES / NEWS / CAST lists below, then run:  python build.py   and commit the result.
+Edit the GAMES / NEWS lists below, then run:  python build.py   and commit the result.
 Trickle Down's own pages live in the trickle-down-web repo and appear at /trickle-down-web/ on this domain.
 Layout follows habby.com: character line-up hero, then one full-width coloured band per game.
 """
@@ -14,22 +14,6 @@ EMAIL = "hello@rollingbearsstudio.com"  # Cloudflare Email Routing forwards it t
 TODAY = date.today().isoformat()
 APP_STORE_TD = "https://apps.apple.com/app/id6846703870"
 
-# Hero line-up: (image in img/cast, left %, bottom %, height %, depth for mouse parallax, name shown on hover)
-CAST = [
-    ("bc_giant", 9, 20, 34, 0.6, "Giant Slime · Behind the Curtain"),
-    ("ft_elephant", 19, 20, 40, 0.6, "Elephant · Ferry Tale"),
-    ("td_king", 31, 24, 36, 0.6, "The Rich Man · Trickle Down"),
-    ("bc_greenseer", 68, 20, 46, 0.6, "Greenseer · Behind the Curtain"),
-    ("bc_bear", 81, 20, 38, 0.6, "Enraged Bear · Behind the Curtain"),
-    ("ft_farmer", 92, 20, 44, 0.6, "The Ferryman · Ferry Tale"),
-    ("td_girl", 5, 0, 44, 1.0, "Penny · Trickle Down"),
-    ("ft_fox", 18, 0, 36, 1.0, "Fox · Ferry Tale"),
-    ("ft_hen", 31, 0, 34, 1.0, "Hen · Ferry Tale"),
-    ("bears", 50, 2, 82, 1.4, "The Rolling Bears"),
-    ("td_kid", 69, 0, 42, 1.0, "Sleepy · Trickle Down"),
-    ("ft_cat", 82, 0, 34, 1.0, "Cat · Ferry Tale"),
-    ("bc_slime", 94, 0, 24, 1.0, "Green Slime · Behind the Curtain"),
-]
 
 GAMES = [
     dict(slug="trickle-down", name="Trickle Down", full="Trickle Down: The Dollar Game", status="Out now", platforms="iPhone · Web",
@@ -175,13 +159,8 @@ def write(path, html):
 
 
 def lineup():
-    actors = []
-    for name, left, bottom, h, depth, tip in CAST:
-        src = "/img/bears.webp" if name == "bears" else f"/img/cast/{name}.webp"
-        cls = "actor star" if name == "bears" else ("actor back" if bottom else "actor")
-        actors.append(f'<img class="{cls}" src="{src}" alt="{tip}" title="{tip}" data-depth="{depth}" '
-                      f'style="left:{left}%;bottom:{bottom}%;height:{h}%;--d:{(left * 37) % 23 / 10}s">')
-    return '<div class="lineup" aria-label="Characters from our games">' + "".join(actors) + '<div class="ground"></div></div>'
+    return ('<div class="bearball"><img class="spin" src="/img/bears.webp" alt="The Rolling Bears: a black bear and a white bear '
+            'curled into a yin-yang ball" width="560" height="560"><div class="shadow"></div></div>')
 
 
 def home():
