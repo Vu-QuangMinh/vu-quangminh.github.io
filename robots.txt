@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rollingbearsstudio.com/sitemap.xml
+Sitemap: https://rollingbearsstudio.com/trickle-down-web/sitemap.xml

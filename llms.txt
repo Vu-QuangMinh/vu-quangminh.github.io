@@ -1,0 +1,12 @@
+# Rolling Bears Studio
+
+> A tiny independent game studio making cozy puzzle games and bigger adventures.
+
+- [Trickle Down: The Dollar Game](https://rollingbearsstudio.com/trickle-down-web/game/): Out now, iPhone · web. Give a dollar, take a dollar. Get the whole seaside town out of debt in as few moves as you can.
+- [Ferry Tale](https://rollingbearsstudio.com/games/ferry-tale/): Coming soon, Android · iPhone. Row a boatful of clay animals across the river, without anyone getting eaten on the way.
+- [Floor is Lava](https://rollingbearsstudio.com/games/floor-is-lava/): In development, Mobile. Lay planks between stone pillars and cross a temple of lava. Every move counts.
+- [Behind the Curtain](https://rollingbearsstudio.com/games/behind-the-curtain/): In development, PC. A puppet-theatre roguelite: chant fire, water and wind to break your foes and wake your spells.
+- [The Traveler](https://rollingbearsstudio.com/games/the-traveler/): In development, PC. Fly one small ship through hostile space, build a wild arsenal, and outlast the bosses.
+- [About](https://rollingbearsstudio.com/about/)
+- [Press kit](https://rollingbearsstudio.com/press/)
+- [The Dollar Game explained](https://rollingbearsstudio.com/trickle-down-web/dollar-game/)
