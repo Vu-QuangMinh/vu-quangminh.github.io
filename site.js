@@ -81,60 +81,67 @@
   para();
 })();
 
-// The Traveler band: the ship flies like the old Nokia snake (straight runs, rounded 90-degree turns), the
-// scorpion follows its exact path a moment behind, and both wrap around the band's edges (out one side, in the other).
+// The Traveler band: the player ship hovers, zips to a new spot now and then, turns and fires short bursts.
 (function () {
   const ship = document.querySelector('.peek[src*="tr_ship"]');
-  const scorp = document.querySelector('.peek[src*="tr_scorpion"]');
-  if (!ship || !scorp) return;
-  const band = ship.closest('.band');
+  if (!ship) return;
+  const band = ship.closest('.inner') || ship.closest('.band');   // flies over the screen, under the words
   if (!band) return;
-  band.appendChild(ship); band.appendChild(scorp);
-  ship.classList.add('chaser', 'ship'); scorp.classList.add('chaser', 'scorp');
-  const SHIP_BASE = Math.PI, SCORP_BASE = -Math.PI / 2;   // which way each picture's nose points
-  const DELAY = 1.1;                                        // seconds the scorpion is behind
-  let W = 0, H = 0, M = 90;
-  const size = () => { W = band.clientWidth; H = band.clientHeight; M = 90; };
+  band.appendChild(ship);
+  ship.classList.add('chaser', 'ship');
+  const BASE = Math.PI;   // the picture's nose points left
+  let W = 0, H = 0;
+  const size = () => { W = band.clientWidth; H = band.clientHeight; };
   size(); addEventListener('resize', size);
-  let x = W * 0.3, y = H * 0.4, ang = 0, want = 0, turnIn = 1.5, t = 0, last = 0, on = true;
-  const trail = [];   // {t, x, y}
-  const wrap = () => {
-    if (x > W + M) { x = -M; trail.push(null); } else if (x < -M) { x = W + M; trail.push(null); }
-    if (y > H + M) { y = -M; trail.push(null); } else if (y < -M) { y = H + M; trail.push(null); }
-  };
-  const at = (tt) => {   // the ship's position at time tt (walks the trail), plus the heading there
-    let a = null, b = null;
-    for (let i = trail.length - 1; i > 0; i--) {
-      const p = trail[i], q = trail[i - 1];
-      if (p && q && q.t <= tt && p.t >= tt) { a = q; b = p; break; }
-    }
-    if (!a) return null;
-    const k = (tt - a.t) / Math.max(1e-6, b.t - a.t);
-    return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, ang: Math.atan2(b.y - a.y, b.x - a.x) };
-  };
-  let sAng = 0;
-  const place = (el, px, py, a, base) => {
-    el.style.transform = `translate(${px - el.offsetWidth / 2}px, ${py - el.offsetHeight / 2}px) rotate(${a - base}rad)`;
-  };
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const spot = () => ({ x: rnd(W * 0.08, W * 0.92), y: rnd(H * 0.12, H * 0.88) });
+  let p = spot(), from = p, to = p, ang = rnd(0, 6.28), aim = ang;
+  let mode = 'hover', timer = rnd(1.2, 2.4), zipT = 0, zipDur = 0.6, fireIn = 0.5, burst = 0, t = 0, last = 0, on = true;
+  const bolts = [];
   new IntersectionObserver((es) => { on = es[0].isIntersecting; }).observe(band);
+  const fire = () => {
+    const b = document.createElement('span');
+    b.className = 'bolt';
+    band.appendChild(b);
+    const nose = 40;
+    bolts.push({ el: b, x: p.x + Math.cos(ang) * nose, y: p.y + Math.sin(ang) * nose, a: ang + rnd(-0.04, 0.04) });
+  };
+  const turn = (a, target, k) => { let d = target - a; d = Math.atan2(Math.sin(d), Math.cos(d)); return a + d * k; };
   const step = (now) => {
     requestAnimationFrame(step);
     const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
     if (!on || !dt) return;
     t += dt;
-    turnIn -= dt;
-    if (turnIn <= 0) { want += (Math.random() < 0.5 ? 1 : -1) * Math.PI / 2; turnIn = 0.9 + Math.random() * 1.6; }
-    ang += Math.max(-dt * 5, Math.min(dt * 5, want - ang));         // rounded corners
-    const v = Math.max(150, W * 0.16);
-    x += Math.cos(ang) * v * dt; y += Math.sin(ang) * v * dt;
-    trail.push({ t, x, y }); wrap();
-    while (trail.length > 400) trail.shift();
-    place(ship, x, y, ang, SHIP_BASE);
-    const p = at(t - DELAY);
-    if (p) {
-      let d = p.ang - sAng; d = Math.atan2(Math.sin(d), Math.cos(d)); sAng += d * Math.min(1, dt * 8);
-      scorp.style.opacity = 1; place(scorp, p.x, p.y, sAng, SCORP_BASE);
-    } else if (t < DELAY + 0.1) { scorp.style.opacity = 0; }
+    if (mode === 'hover') {
+      timer -= dt;
+      ang = turn(ang, aim, Math.min(1, dt * 6));
+      fireIn -= dt;
+      if (fireIn <= 0) {
+        if (burst <= 0) burst = 3 + Math.floor(Math.random() * 3);
+        fire(); burst--;
+        fireIn = burst > 0 ? 0.11 : rnd(0.7, 1.4);
+        if (burst <= 0 && Math.random() < 0.5) aim = ang + rnd(-1.2, 1.2);
+      }
+      if (timer <= 0) {
+        from = { x: p.x, y: p.y }; to = spot();
+        if (Math.hypot(to.x - from.x, to.y - from.y) < W * 0.2) to = spot();
+        mode = 'zip'; zipT = 0; zipDur = rnd(0.45, 0.7); burst = 0;
+      }
+    } else {
+      zipT += dt;
+      const k = Math.min(1, zipT / zipDur), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      ang = turn(ang, Math.atan2(to.y - from.y, to.x - from.x), Math.min(1, dt * 14));
+      p = { x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e };
+      if (k >= 1) { mode = 'hover'; timer = rnd(1.6, 3.2); aim = rnd(0, 6.28); fireIn = 0.35; }
+    }
+    const bob = mode === 'hover' ? Math.sin(t * 2.4) * 5 : 0;
+    ship.style.transform = `translate(${p.x - ship.offsetWidth / 2}px, ${p.y + bob - ship.offsetHeight / 2}px) rotate(${ang - BASE}rad)`;
+    for (let i = bolts.length - 1; i >= 0; i--) {
+      const b = bolts[i];
+      b.x += Math.cos(b.a) * 900 * dt; b.y += Math.sin(b.a) * 900 * dt;
+      if (b.x < -60 || b.x > W + 60 || b.y < -60 || b.y > H + 60) { b.el.remove(); bolts.splice(i, 1); continue; }
+      b.el.style.transform = `translate(${b.x}px, ${b.y}px) rotate(${b.a}rad)`;
+    }
   };
   requestAnimationFrame(step);
 })();

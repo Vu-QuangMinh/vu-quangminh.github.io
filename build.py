@@ -54,7 +54,7 @@ GAMES = [
                    "A handmade theatre look: painted backdrops, ropes and curtains"]),
     dict(slug="the-traveler", name="The Traveler", full="The Traveler", status="In development", platforms="PC",
          hook="Fly one small ship through hostile space, build a wild arsenal, and outlast the bosses.",
-         shot="the-traveler.webp", phone=False, bg="band/traveler_bg.webp", c1="#ff5a3c", c2="#1a0f14", cast=["tr_ship", "tr_scorpion"],
+         shot="the-traveler.webp", phone=False, bg="band/traveler_bg.webp", c1="#ff5a3c", c2="#1a0f14", cast=["tr_ship"],
          about=["A space shooter roguelite. Dodge, dash and blast through waves of creatures across volcanic, electric and "
                 "drowned worlds.",
                 "Level up between waves, pick new weapons or upgrade the ones you have, and fit them into your ship's inventory."],
