@@ -72,12 +72,18 @@ h1, h2, h3, .title, .word { font-family:var(--head); font-weight:700; line-heigh
   transform:perspective(1200px) rotateY(-8deg) rotateX(3deg); transition:transform .6s cubic-bezier(.3,1.4,.5,1); }
 .flip .screen { transform:perspective(1200px) rotateY(8deg) rotateX(3deg); }
 .visual:hover .phone, .visual:hover .screen { transform:none; }
-.phone img, .screen img { width:100%; height:100%; object-fit:cover; display:block; border-radius:inherit; border-radius:30px; }
-.screen img { border-radius:12px; }
+.phone img, .screen img, .phone video, .screen video { width:100%; height:100%; object-fit:cover; display:block; border-radius:inherit; border-radius:30px; }
+.screen img, .screen video { border-radius:12px; }
 .peek { position:absolute; height:44%; max-height:210px; filter:drop-shadow(0 10px 10px rgba(0,0,0,.3)); animation:bob 3s ease-in-out infinite; }
 .peek.p0 { left:2%; bottom:-4%; }
 .peek.p1 { right:2%; top:4%; animation-delay:-1.4s; }
 .screen ~ .peek.p0 { left:-6%; bottom:-14%; } .screen ~ .peek.p1 { right:-4%; top:-14%; }
+/* per-character acting */
+.peek[src*="fl_ghost"] { animation:haunt 3.6s ease-in-out infinite; opacity:.95; right:-2%; top:-8%; }
+.peek[src*="fl_kid"] { animation:tremble .18s linear infinite; left:-4%; bottom:-6%; }
+.peek[src*="tr_ship"] { animation:fly 2.6s ease-in-out infinite; height:38%; }
+.peek[src*="tr_scorpion"] { animation:stalk 4s ease-in-out infinite; height:50%; max-height:240px; }
+.peek[src*="bc_merchant"] { animation:sway 3.4s ease-in-out infinite; transform-origin:50% 100%; height:52%; max-height:250px; }
 
 /* philosophy, news, pages */
 .philo { position:relative; display:grid; grid-template-columns:1fr 2fr 1fr; gap:24px; align-items:center; max-width:1120px; margin:0 auto; padding:90px 24px; text-align:center; }
@@ -122,6 +128,11 @@ footer .small { font-size:13px; opacity:.7; margin-top:24px; }
 @keyframes hop { 0% { transform:translateX(-50%); } 35% { transform:translateX(-50%) translateY(-22%) rotate(-6deg) scale(1.04,.96); }
   70% { transform:translateX(-50%) scale(1.08,.92); } 100% { transform:translateX(-50%); } }
 @keyframes squash { 0%,100% { transform:translateX(-50%); } 30% { transform:translateX(-50%) scale(1.25,.75); } 60% { transform:translateX(-50%) scale(.9,1.12) translateY(-8%); } }
+@keyframes haunt { 0%,100% { translate:0 0; rotate:-4deg; } 50% { translate:-14px -16px; rotate:5deg; } }
+@keyframes tremble { 0%,100% { translate:0 0; } 25% { translate:-2px 1px; } 75% { translate:2px -1px; } }
+@keyframes fly { 0%,100% { translate:0 0; rotate:-3deg; } 50% { translate:10px -12px; rotate:3deg; } }
+@keyframes stalk { 0%,100% { translate:0 0; scale:1; } 50% { translate:-8px 6px; scale:1.05; } }
+@keyframes sway { 0%,100% { rotate:-3deg; } 50% { rotate:3deg; } }
 @keyframes spin { to { rotate:360deg; } }
 @keyframes breathe { 0%,100% { transform:scaleX(1); } 50% { transform:scaleX(.9); } }
 @keyframes roll { 0%,100% { rotate:-7deg; } 50% { rotate:7deg; } }

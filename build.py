@@ -25,7 +25,7 @@ GAMES = [
     dict(slug="trickle-down", name="Trickle Down", full="Trickle Down: The Dollar Game", status="Out now", platforms="iPhone · Web",
          hook="Give a dollar, take a dollar. Get the whole seaside town out of debt in as few moves as you can.",
          page="trickle-down-web/game/", shot="trickle-down.webp", phone=True, pos="top",
-         bg="band/td_bg.webp", c1="#ffb25b", c2="#ff7a59", cast=["td_girl", "td_king"],
+         bg="band/td_bg.webp", c1="#ffb25b", c2="#ff7a59", cast=["td_girl_sad", "td_girl_happy"],
          buttons=[("appstore", APP_STORE_TD), ("Play free in your browser", "/trickle-down-web/")]),
     dict(slug="ferry-tale", name="Ferry Tale", full="Ferry Tale", status="Coming soon", platforms="Android · iPhone",
          hook="Row a boatful of clay animals across the river, without anyone getting eaten on the way.",
@@ -38,7 +38,7 @@ GAMES = [
                    "Hints, rewinds and a new puzzle every day"]),
     dict(slug="floor-is-lava", name="Floor is Lava", full="Floor is Lava", status="In development", platforms="Mobile",
          hook="Lay planks between stone pillars and cross a temple of lava. Every move counts.",
-         shot="floor-is-lava.webp", phone=True, bg="band/fl_bg.webp", c1="#ff8a3d", c2="#8a2b1a", cast=[],
+         shot="floor-is-lava.webp", phone=True, bg="band/fl_bg.webp", c1="#ff8a3d", c2="#8a2b1a", cast=["fl_kid", "fl_ghost"],
          about=["A puzzle adventure in a crumbling temple. You carry one plank at a time: lift it, lay it, walk it, and find the "
                 "shortest way to the exit before the moves run out.",
                 "Roots, runes, wobbly stools and stranger things change the rules chapter by chapter."],
@@ -46,7 +46,7 @@ GAMES = [
                    "Collect the stars on the way for a perfect run"]),
     dict(slug="behind-the-curtain", name="Behind the Curtain", full="Behind the Curtain", status="In development", platforms="PC",
          hook="A puppet-theatre roguelite: chant fire, water and wind to break your foes and wake your spells.",
-         shot="band/btc_shot.webp", phone=False, bg="band/btc_bg.webp", c1="#9b6bd6", c2="#3b2463", cast=["bc_slime", "bc_bear"],
+         shot="band/btc_shot.webp", phone=False, bg="band/btc_bg.webp", c1="#9b6bd6", c2="#3b2463", cast=["bc_slime", "bc_merchant"],
          about=["The show must go on. Travel a branching map through three acts, facing puppet enemies on a little wooden stage.",
                 "Each enemy's health is a row of Fire, Water and Wind. Chant the right elements to break those rows and wake the "
                 "spells in your hand."],
@@ -54,7 +54,7 @@ GAMES = [
                    "A handmade theatre look: painted backdrops, ropes and curtains"]),
     dict(slug="the-traveler", name="The Traveler", full="The Traveler", status="In development", platforms="PC",
          hook="Fly one small ship through hostile space, build a wild arsenal, and outlast the bosses.",
-         shot="the-traveler.webp", phone=False, bg="band/traveler_bg.webp", c1="#ff5a3c", c2="#1a0f14", cast=[],
+         shot="the-traveler.webp", phone=False, bg="band/traveler_bg.webp", c1="#ff5a3c", c2="#1a0f14", cast=["tr_ship", "tr_scorpion"],
          about=["A space shooter roguelite. Dodge, dash and blast through waves of creatures across volcanic, electric and "
                 "drowned worlds.",
                 "Level up between waves, pick new weapons or upgrade the ones you have, and fit them into your ship's inventory."],
@@ -154,7 +154,7 @@ def band(g, i, heading="h2", more=True):
 <div class="inner">
 <div class="text reveal"><span class="pill {pill_class(g['status'])}">{g['status']}</span><span class="plat">{g['platforms']}</span>
 <{heading} class="title">{g['name']}</{heading}><p>{g['hook']}</p>{buttons(g, more)}</div>
-<div class="visual reveal"><div class="{frame}"><img src="/img/{g['shot']}" alt="{g['name']} gameplay"{pos} loading="lazy"></div>{cast}</div>
+<div class="visual reveal"><div class="{frame}"><video src="/img/vid/{g['slug']}.mp4" poster="/img/vid/{g['slug']}.jpg" autoplay muted loop playsinline preload="metadata" aria-label="{g['name']} gameplay"></video></div>{cast}</div>
 </div></section>"""
 
 
