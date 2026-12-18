@@ -38,7 +38,7 @@ GAMES = [
                    "Hints, rewinds and a new puzzle every day"]),
     dict(slug="floor-is-lava", name="Floor is Lava", full="Floor is Lava", status="In development", platforms="Mobile",
          hook="Lay planks between stone pillars and cross a temple of lava. Every move counts.",
-         shot="floor-is-lava.webp", phone=True, bg="band/fl_bg.webp", c1="#ff8a3d", c2="#8a2b1a", cast=["fl_kid", "fl_ghost"],
+         shot="floor-is-lava.webp", phone=True, bg="band/fl_bg.webp", c1="#ff8a3d", c2="#8a2b1a", cast=["fl_ghost", "fl_kid"],
          about=["A puzzle adventure in a crumbling temple. You carry one plank at a time: lift it, lay it, walk it, and find the "
                 "shortest way to the exit before the moves run out.",
                 "Roots, runes, wobbly stools and stranger things change the rules chapter by chapter."],
