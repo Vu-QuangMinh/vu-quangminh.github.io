@@ -167,7 +167,7 @@
         fireIn = burst > 0 ? 0.12 : rnd(0.8, 1.5);
         if (burst <= 0 && Math.random() < 0.6) aim = ang + rnd(-1.4, 1.4);
       }
-      if (timer <= 0 && burst <= 0) {
+      if (timer <= 0 && burst <= 0 && bolts.length === 0) {   // zip only once its shots are gone
         from = { x: p.x, y: p.y }; to = spot();
         if (Math.hypot(to.x - from.x, to.y - from.y) < W * 0.2) to = spot();
         mode = 'zip'; zipT = 0; zipDur = rnd(0.45, 0.7);

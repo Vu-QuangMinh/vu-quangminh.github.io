@@ -4,6 +4,7 @@ Trickle Down's own pages live in the trickle-down-web repo and appear at /trickl
 Layout follows habby.com: character line-up hero, then one full-width coloured band per game.
 """
 import hashlib
+import re
 import json
 from datetime import date
 from pathlib import Path
@@ -158,7 +159,16 @@ def band(g, i, heading="h2", more=True):
 </div></section>"""
 
 
+def stamp(html):
+    """Add ?v=<hash> to every local /img/ link (pictures, videos, backgrounds): a changed file shows at once."""
+    def rep(m):
+        f = HERE / m.group(1).lstrip("/")
+        return m.group(1) + ("?v=" + ver(m.group(1).lstrip("/")) if f.is_file() else "")
+    return re.sub(r"(/img/[A-Za-z0-9_./-]+\.(?:webp|png|jpg|mp4))(?!\?v=)", rep, html)
+
+
 def write(path, html):
+    html = stamp(html)
     out = HERE / path / "index.html" if path else HERE / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")
@@ -269,7 +279,7 @@ def extras():
 <img class="roll" src="/img/bears.webp" alt="" width="200" height="200"><h1>This page rolled away.</h1>
 <p>Try the <a href="/">home page</a> or <a href="/#games">our games</a>.</p></section></main>
 """ + foot()
-    (HERE / "404.html").write_text(page404, encoding="utf-8")
+    (HERE / "404.html").write_text(stamp(page404), encoding="utf-8")
     pages = ["", "about/", "press/"] + [f"games/{g['slug']}/" for g in GAMES if not g.get("page")]
     (HERE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                       + "".join(f"<url><loc>{URL}{p}</loc><lastmod>{TODAY}</lastmod></url>" for p in pages)
